@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>SBTI® 大学生人格测试 · 期末/暑期版 | 高顿留学</title>
+    <style>
+        :root {
+            --bg: #FEF4E4;
+            --card-bg: #FFFFFF;
+            --gold: #F5B342;
+            --gold-dark: #DE8B2F;
+            --text-dark: #2E3949;
+            --text-mid: #4E4538;
+            --text-light: #846F57;
+            --accent: #E6832C;
+            --tag-bg: #FFF0D4;
+            --border-soft: #EDDFCF;
+            --shadow-lg: 0 28px 60px -16px rgba(0, 0, 0, 0.25);
+            --shadow-btn: 0 10px 18px -6px rgba(222, 139, 47, 0.4);
+            --radius-xl: 48px;
+            --radius-lg: 32px;
+            --radius-md: 24px;
+            --radius-full: 100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(160deg, #FEF4E4 0%, #FCE9D2 40%, #FFF3E0 100%);
+            font-family: 'Segoe UI', 'Poppins', -apple-system, BlinkMacSystemFont, 'Roboto', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -120px;
+            right: -80px;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(245, 179, 66, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -100px;
+            left: -60px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(230, 131, 44, 0.10) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .test-container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .start-screen,
+        .screen {
+            padding: 48px 32px 52px;
+        }
+
+        .icon-area {
+            text-align: center;
+            font-size: 72px;
+            margin-bottom: 8px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.08));
+        }
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .sub-badge {
+            background: #FFF7E5;
+            color: #C7762E;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+            border: 1.5px solid #F5D89A;
+        }
+        .sub-badge .sbti-tag {
+            background: #DE8B2F;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-right: 4px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 34px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #1E3A5F 0%, #5D7A9A 50%, #3B5A78 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 14px 0 10px;
+            line-height: 1.25;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .desc-card {
+            background: #FEF9F0;
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            margin: 22px 0 28px;
+            font-size: 15px;
+            color: #4E4538;
+            line-height: 1.75;
+            border-left: 6px solid var(--gold);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+        .desc-card .emoji-bullet {
+            display: inline-block;
+            width: 22px;
+            text-align: center;
+            margin-right: 2px;
+        }
+
+        .btn-start {
+            background: linear-gradient(105deg, #DE8B2F 0%, #F5B342 50%, #FCC158 100%);
+            color: white;
+            font-size: 20px;
+            font-weight: 800;
+            padding: 16px 36px;
+            border: none;
+            border-radius: 80px;
+            cursor: pointer;
+            box-shadow: var(--shadow-btn);
+            transition: transform 0.12s, box-shadow 0.2s;
+            width: 100%;
+            display: block;
+            text-align: center;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-start::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-start:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 10px rgba(222, 139, 47, 0.35);
+        }
+        .btn-start:active::after {
+            opacity: 1;
+        }
+
+        .progress-bar {
+            background: #EADCC8;
+            border-radius: 20px;
+            height: 10px;
+            margin: 8px 0 24px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #F5B342, #FCC158, #F5B342);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .q-counter {
+            font-size: 14px;
+            color: #A59078;
+            font-weight: 700;
+            text-align: right;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .question-text {
+            font-size: 26px;
+            font-weight: 800;
+            color: #2E3949;
+            margin-bottom: 34px;
+            line-height: 1.4;
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 38px;
+        }
+        .option-btn {
+            background: #FEFAF3;
+            border: 2px solid #EDDFCF;
+            border-radius: var(--radius-full);
+            padding: 17px 26px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #3B4A5C;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+        }
+        .option-btn::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #EADCC8;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .option-btn.selected-opt {
+            background: #FFF6E0;
+            border-color: #DE8B2F;
+            box-shadow: 0 6px 18px rgba(222, 139, 47, 0.18);
+            color: #A04B1C;
+            transform: translateX(3px);
+        }
+        .option-btn.selected-opt::before {
+            background: #DE8B2F;
+            box-shadow: 0 0 0 6px rgba(222, 139, 47, 0.2);
+            width: 14px;
+            height: 14px;
+            margin-left: -2px;
+        }
+        .btn-next {
+            background: #2A4055;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 80px;
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 0.5px;
+        }
+        .btn-next:active {
+            background: #1D2F40;
+            transform: scale(0.98);
+        }
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .hide {
+            display: none !important;
+        }
+
+        /* 结果页面 */
+        .result-grid {
+            padding: 10px 16px 28px;
+        }
+        .persona-spotlight {
+            text-align: center;
+            padding: 30px 18px 26px;
+            background: linear-gradient(180deg, #FFF7E0 0%, #FFFBF5 100%);
+            border-radius: 36px;
+            margin: 0 0 22px;
+            position: relative;
+            overflow: hidden;
+        }
+        .persona-spotlight::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(245, 179, 66, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .big-emoji {
+            font-size: 80px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        .persona-label {
+            font-size: 31px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #DE4D22, #E6832C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 10px 0 6px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.5px;
+        }
+        .sbti-cert {
+            font-size: 11px;
+            color: #B6A088;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            position: relative;
+            z-index: 1;
+        }
+        .mbti-tag {
+            background: #EAE1D1;
+            font-family: 'SF Mono', 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            padding: 6px 24px;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 8px 0;
+            color: #4A3D2E;
+            position: relative;
+            z-index: 1;
+        }
+        .sub-line {
+            font-size: 16px;
+            color: #846F57;
+            font-weight: 600;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+        }
+        .category-badge {
+            display: inline-block;
+            background: #F5B342;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 6px 18px;
+            border-radius: 40px;
+            margin: 8px 0 4px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+        .slogan-highlight {
+            font-weight: 800;
+            font-size: 15px;
+            margin-top: 8px;
+            color: #B45F1B;
+            background: #FFF3D9;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-pack {
+            background: #FDF4E6;
+            border-radius: 28px;
+            padding: 18px 22px;
+            margin: 18px 0;
+            border: 1px solid #F1D5A8;
+            position: relative;
+        }
+        .pack-title {
+            font-weight: 800;
+            color: #B1591B;
+            font-size: 17px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pack-item {
+            font-size: 15px;
+            color: #5B4632;
+            margin: 4px 0;
+            padding-left: 6px;
+        }
+
+        .add-wechat-block {
+            background: #FFFAEE;
+            border: 2px dashed #F5B342;
+            border-radius: 28px;
+            padding: 22px 18px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .wechat-id {
+            background: #FFFFFF;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 24px;
+            font-size: 17px;
+            font-weight: 700;
+            margin-top: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+        .copy-wechat-btn {
+            background: #F5B342;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            color: #3D2A10;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        .copy-wechat-btn:active {
+            background: #DE8B2F;
+            color: #fff;
+            transform: scale(0.95);
+        }
+        .share-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+        .share-btn {
+            background: #F2E6D9;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.15s;
+            color: #4A3D2E;
+        }
+        .share-btn:active {
+            background: #E0CFB8;
+            transform: scale(0.96);
+        }
+        .restart-link {
+            text-align: center;
+            margin: 18px 0 8px;
+        }
+        .restart-link button {
+            background: none;
+            border: 2px solid #DE8B2F;
+            padding: 10px 28px;
+            border-radius: 80px;
+            font-weight: 700;
+            color: #DE8B2F;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        .restart-link button:active {
+            background: #FFF1D5;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: #C0AA8C;
+            margin-top: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .toast-pop {
+            position: fixed;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2D3B48;
+            color: #FFE7C7;
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            z-index: 9999;
+            animation: toastIn 0.35s ease, toastOut 0.35s 1.8s ease forwards;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 90vw;
+            white-space: nowrap;
+        }
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .start-screen,
+            .screen {
+                padding: 34px 18px 38px;
+            }
+            .question-text {
+                font-size: 21px;
+            }
+            .option-btn {
+                padding: 15px 18px;
+                font-size: 15px;
+                gap: 10px;
+            }
+            .option-btn::before {
+                width: 8px;
+                height: 8px;
+            }
+            .option-btn.selected-opt::before {
+                width: 12px;
+                height: 12px;
+            }
+            .persona-label {
+                font-size: 25px;
+            }
+            .big-emoji {
+                font-size: 64px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+            .btn-start {
+                font-size: 18px;
+                padding: 14px 28px;
+            }
+            .desc-card {
+                font-size: 14px;
+                padding: 16px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container" id="app">
+        <div id="startScreen" class="start-screen">
+            <div class="icon-area">🐶📚</div>
+            <div style="text-align:center;">
+                <span class="sub-badge"><span class="sbti-tag">SBTI®</span>期末/暑期限定 · 大学生人格鉴定</span>
+            </div>
+            <h1>🔍 测测你的大学生人格是什么？</h1>
+            <div class="desc-card">
+                <span class="emoji-bullet">🌞</span> 暑假到底怎么过？搞钱？躺平？还是卷死同学？<br>
+                <span class="emoji-bullet">✍️</span> <strong>5道题</strong>测出你的校园求生人格<br>
+                <span class="emoji-bullet">🎁</span> 分享结果进群领「<strong>对应人设暑假行动包</strong>」<br>
+                <span class="emoji-bullet">☕</span> 还有<strong>喜茶/奈雪奶茶券 x 20份</strong>抽奖 & 雅思/简历干货<br>
+                <span class="emoji-bullet">🤫</span> SBTI——更适合大学生体质的人格测试（不是MBTI做不起，是SBTI更有性价比）
+            </div>
+            <button class="btn-start" id="startBtn">⚡ 开始测试（约30秒）</button>
+            <div style="text-align:center; margin-top:22px; font-size:13px; color:#B6A088;">🎓 粤港澳大学生专属 | 高顿留学 · 紫藤雅思</div>
+        </div>
+
+        <div id="quizScreen" class="screen hide">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="q-counter" id="qCount">第 1 / 5 题</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options-grid" id="optionsContainer"></div>
+            <button class="btn-next" id="nextBtn">下一题 →</button>
+        </div>
+
+        <div id="resultScreen" class="hide"></div>
+    </div>
+
+    <script>
+        // API基础URL
+        const API_BASE = '/api';
+        
+        const questions = [{
+            text: "😴 期末终于结束了，暑假第一天你选择？",
+            options: [
+                "立刻摇人通宵！朋友圈先发为敬 🎉",
+                "谁也别叫我，我要在床上生根发芽 🛏️",
+                "打开Notion，把暑假计划精确到分钟 📋",
+                "随缘，醒了再说，反正暑假长着呢 😴"
+            ],
+            weights: [{ E: 1 }, { I: 1 }, { J: 1 }, { P: 1 }]
+        }, {
+            text: "💼 刷朋友圈看到别人都在卷实习，你的反应是？",
+            options: [
+                "焦虑值拉满，马上改简历海投 📤",
+                "内心毫无波动，我有自己的节奏 🧘",
+                "嘴上说无所谓，深夜默默搜招聘 👀",
+                "好羡慕但不确定要不要卷，先点个赞 ❤️"
+            ],
+            weights: [{ T: 1, J: 1 }, { I: 1, F: 0.8 }, { S: 1, J: 0.7 }, { F: 1, P: 0.8 }]
+        }, {
+            text: "🌍 如果突然拿到一笔旅行基金，你会？",
+            options: [
+                "拉上所有朋友组队，越热闹越好 🎪",
+                "独自背包去小众目的地，享受孤独 🎒",
+                "详细攻略+预算表+备选方案全部安排 📊",
+                "不做任何计划，走到哪算哪，主打一个随性 🗺️"
+            ],
+            weights: [{ E: 1 }, { I: 1, N: 0.8 }, { S: 1, J: 1 }, { P: 1, N: 0.7 }]
+        }, {
+            text: "📖 暑假想自我提升，你更倾向于哪种方式？",
+            options: [
+                "报班打卡，系统学习，证书到手才是真 📜",
+                "看心情学，今天想学啥就学啥，自由最重要 🎨",
+                "拉小伙伴互相监督，一起卷更有动力 👯",
+                "以赛促学，直接参加竞赛/项目逼自己一把 🏆"
+            ],
+            weights: [{ J: 1, T: 0.8 }, { P: 1, N: 1 }, { E: 1, F: 0.7 }, { T: 1, S: 0.6 }]
+        }, {
+            text: "🏷️ 你觉得自己的校园生存哲学最接近哪句？",
+            options: [
+                "要么卷到顶尖，要么别卷——没有中间地带 ⚔️",
+                "佛系但不挂科，平安毕业就是胜利 🕊️",
+                "学业生活两手抓，平衡才是王道 ⚖️",
+                "DDL是第一生产力，在极限中爆发潜能 💥"
+            ],
+            weights: [{ T: 1, J: 1 }, { F: 1, P: 0.8 }, { E: 1, S: 1 }, { N: 1, P: 1 }]
+        }];
+
+        // 包含 category 字段的人格库
+        const personaMap = {
+            "INTJ": {
+                label: "卷心菜战神",
+                emoji: "🧠",
+                desc: "外表卷王内里菜狗，暑假计划表比论文还厚，执行力看心情。",
+                pack: "📋 学霸时间管理模板 + 🎯 雅思7分急救计划表 + 🏫 名校申请checklist",
+                slogan: "我不是在卷，我是在为躺平攒资本",
+                vibe: "战略型内耗选手",
+                category: "卷王系"
+            },
+            "INTP": {
+                label: "人间清醒摆烂学家",
+                emoji: "🧩",
+                desc: "脑子24小时高速运转，身体永久性宕机。哲学问题想得比谁都深，起床动力比谁都弱。",
+                pack: "📚 深度学术资源包 + 💡 最低努力最大收益指南 + 🎓 科研入门避坑手册",
+                slogan: "我脑子懂了，但身体说达咩",
+                vibe: "思维巨人行动矮子",
+                category: "佛系搞钱系"
+            },
+            "ENTJ": {
+                label: "自我PUA大师",
+                emoji: "👑",
+                desc: "不卷到CEO不罢休，暑假也要当队长。对自己的要求比老板对员工还狠。",
+                pack: "💼 大厂面经合集 + 📈 领导力书单 + 🏢 实习内推渠道整理",
+                slogan: "我没在卷，我只是在实现五年计划",
+                vibe: "人形自驱火箭",
+                category: "卷王系"
+            },
+            "ENTP": {
+                label: "抬杠国家队选手",
+                emoji: "🎭",
+                desc: "你说东TA必说西，享受辩论本身超过真理。暑假计划改了八百版，每版都很有道理。",
+                pack: "🎤 即兴演讲素材库 + 💭 创新项目灵感集 + 🗣️ 辩论技巧速成",
+                slogan: "我不是杠，我只是在帮你完善逻辑",
+                vibe: "鬼点子比头发还多",
+                category: "体验派系"
+            },
+            "INFJ": {
+                label: "深夜emo哲学家",
+                emoji: "⚓️",
+                desc: "白天正能量，深夜朋友圈仅自己可见。想改变世界，暑假先做义工。",
+                pack: "🌱 公益项目推荐清单 + ✍️ 情感写作模板 + 🧘 情绪管理工具包",
+                slogan: "温柔的野心家，emo但不耽误正事",
+                vibe: "理想主义治愈系",
+                category: "体验派系"
+            },
+            "INFP": {
+                label: "白日梦上市公司CEO",
+                emoji: "🧚",
+                desc: "融资全靠想象力，上市只差行动力。艺术灵感满格，现实行动力欠费。",
+                pack: "🎨 创意变现指南 + 💰 自由职业扫盲手册 + 📝 作品集灵感合集",
+                slogan: "我脑子里已经成功了，现实再等等",
+                vibe: "幻想与现实反复横跳",
+                category: "佛系搞钱系"
+            },
+            "ENFJ": {
+                label: "人间充电宝",
+                emoji: "🌟",
+                desc: "自己电量告急还要给别人充电。暑假组局达人，关系网比校园网覆盖还广。",
+                pack: "🔗 社交链接指南 + 🌐 留学人脉搭建攻略 + 🎉 活动策划锦囊",
+                slogan: "别怕，有我在——说完自己偷偷焦虑",
+                vibe: "朋友圈名誉辅导员",
+                category: "社交达人系"
+            },
+            "ENFP": {
+                label: "快乐病毒携带者",
+                emoji: "🐶",
+                desc: "建议隔离（不是）。暑假必须要有新体验，不然会枯萎。精力旺盛到让i人瑟瑟发抖。",
+                pack: "✈️ 义工旅行清单 + 📖 脑洞写作工坊 + 🎪 100种暑假新体验",
+                slogan: "热闹是我的氧气，无聊是我的天敌",
+                vibe: "社交恐怖分子（褒义）",
+                category: "社交达人系"
+            },
+            "ISTJ": {
+                label: "人间Excel成精",
+                emoji: "📚",
+                desc: "暑假计划表.xlsx已迭代到第8版。不完成当日任务不睡觉，自律到让手机都惭愧。",
+                pack: "📊 自律打卡模板 + 📅 Excel学习规划表 + 🗓️ 考证时间轴大全",
+                slogan: "计划不落地，等于没计划",
+                vibe: "秩序感是刻在DNA里的",
+                category: "卷王系"
+            },
+            "ISFJ": {
+                label: "宿舍隐身守护者",
+                emoji: "🕊️",
+                desc: "默默关灯、倒垃圾、给室友带饭。自己的事最后做，别人的事第一优先级。",
+                pack: "⏰ 时间管理手账 + 🍵 温柔提分攻略 + 🏠 舒适生活整理术",
+                slogan: "佛系但靠谱，低调但不可或缺",
+                vibe: "田螺姑娘/管家本尊",
+                category: "佛系搞钱系"
+            },
+            "ESTJ": {
+                label: "纪律委员转世",
+                emoji: "🗂️",
+                desc: "迟到1分钟检讨800字（对别人也对自己）。效率为王，一个暑假拿下两个证书。",
+                pack: "📜 考证时间轴 + 🎫 高顿课程专属优惠 + 📋 高效学习SOP",
+                slogan: "规则就是用来遵守的，不然呢？",
+                vibe: "行走的校规执行器",
+                category: "卷王系"
+            },
+            "ESFJ": {
+                label: "班级群龙王",
+                emoji: "💝",
+                desc: "「收到请回复」「@所有人」。毕业季最忙的人，暑假也操心同学的实习去向。",
+                pack: "📢 活动策划锦囊 + 👥 考研互助群指南 + 🎓 毕业季全攻略",
+                slogan: "我不操心谁操心，这个家没我得散",
+                vibe: "后勤部终身荣誉部长",
+                category: "社交达人系"
+            },
+            "ISTP": {
+                label: "扫地僧式卷王",
+                emoji: "🛠️",
+                desc: "看起来在摆烂，实际上偷偷超神。说做就做，暑假可能默默修了辆车或学了门手艺。",
+                pack: "🔧 技能速成课程推荐 + 💼 兼职避坑指南 + 🛠️ 实用工具资源包",
+                slogan: "低调但超能打，别被我的外表骗了",
+                vibe: "隐形大佬暗中观察",
+                category: "卷王系"
+            },
+            "ISFP": {
+                label: "朋友圈摄影金奖得主",
+                emoji: "🎨",
+                desc: "咖啡必须先拍照，暑假要画画、拍照、做手账。美就够了，实用主义靠边站。",
+                pack: "📸 作品集灵感库 + 🌍 小众留学目的地推荐 + 🎨 艺术院校申请指南",
+                slogan: "审美在线，佛系但品味不佛系",
+                vibe: "浪漫主义生活家",
+                category: "佛系搞钱系"
+            },
+            "ESTP": {
+                label: "人生体验券收藏家",
+                emoji: "⚡",
+                desc: "活着就是为了打卡。哪里刺激去哪里，暑假必须有故事可以开学讲。",
+                pack: "🏄 极限体验记录模板 + 📹 短视频运营入门 + 🌟 100种人生体验清单",
+                slogan: "来都来了，不试试怎么知道",
+                vibe: "活在当下的冒险家",
+                category: "体验派系"
+            },
+            "ESFP": {
+                label: "气氛组终身编制",
+                emoji: "🎉",
+                desc: "有TA的地方就有party。暑假就是移动派对，朋友召唤术练到满级。",
+                pack: "🎮 聚会游戏库 + 🎭 表演艺术留学指南 + 📸 社交媒体运营技巧",
+                slogan: "哪里有冷场，哪里就有我",
+                vibe: "人形氛围灯，走到哪亮到哪",
+                category: "社交达人系"
+            }
+        };
+
+        let scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+        let currentQ = 0;
+        let selectedAnswers = new Array(questions.length).fill(null);
+        let quizActive = false;
+        let currentSessionId = null;
+
+        const startDiv = document.getElementById('startScreen');
+        const quizDiv = document.getElementById('quizScreen');
+        const resultDiv = document.getElementById('resultScreen');
+        const startBtn = document.getElementById('startBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // 初始化会话
+        async function initSession() {
+            try {
+                const res = await fetch(`${API_BASE}/start_session`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                currentSessionId = data.session_id;
+            } catch (e) {
+                console.log('Session init error:', e);
+            }
+        }
+
+        // 提交测试结果
+        async function submitResult() {
+            if (!currentSessionId) return;
+            
+            const mbti = computeMBTI();
+            const persona = getPersona(mbti);
+            
+            try {
+                await fetch(`${API_BASE}/submit_test`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        mbti: mbti,
+                        label: persona.label,
+                        category: persona.category,
+                        answers: JSON.stringify(selectedAnswers)
+                    })
+                });
+            } catch (e) {
+                console.log('Submit error:', e);
+            }
+        }
+
+        // 记录点击事件
+        async function recordClick(eventType) {
+            try {
+                await fetch(`${API_BASE}/record_click`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ event_type: eventType })
+                });
+            } catch (e) {
+                console.log('Record click error:', e);
+            }
+        }
+
+        function resetTest() {
+            scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+            currentQ = 0;
+            selectedAnswers = new Array(questions.length).fill(null);
+            quizActive = true;
+            renderQuestion();
+        }
+
+        function updateProgress() {
+            const percent = (currentQ / questions.length) * 100;
+            document.getElementById('progressFill').style.width = percent + "%";
+            document.getElementById('qCount').innerText = `第 ${currentQ + 1} / ${questions.length} 题`;
+        }
+
+        function applyWeights(selectedIdx, qData) {
+            const rules = qData.weights[selectedIdx];
+            if (!rules) return;
+            for (let [dim, val] of Object.entries(rules)) {
+                if (scores.hasOwnProperty(dim)) scores[dim] += val;
+            }
+        }
+
+        function computeMBTI() {
+            const e_i = (scores.E >= scores.I) ? 'E' : 'I';
+            const s_n = (scores.S >= scores.N) ? 'S' : 'N';
+            const t_f = (scores.T >= scores.F) ? 'T' : 'F';
+            const j_p = (scores.J >= scores.P) ? 'J' : 'P';
+            return `${e_i}${s_n}${t_f}${j_p}`;
+        }
+
+        function getPersona(mbti) {
+            return personaMap[mbti] || personaMap["INTJ"];
+        }
+
+        function showResult() {
+            quizActive = false;
+            const mbti = computeMBTI();
+            const persona = getPersona(mbti);
+
+            const resultHTML = `
+            <div class="result-grid">
+                <div class="persona-spotlight">
+                    <div class="sbti-cert">🏅 SBTI® 官方认证（并不官方）</div>
+                    <div class="big-emoji">${persona.emoji}</div>
+                    <div class="persona-label">${persona.label}</div>
+                    <div class="mbti-tag">${mbti}</div>
+                    <div class="sub-line">${persona.desc}</div>
+                    <div class="category-badge">📂 专属礼包系别：${persona.category}</div>
+                    <div class="slogan-highlight">🎯 「${persona.slogan}」</div>
+                    <div style="font-size:13px; color:#B6A088; margin-top:6px;">📌 人格气质：${persona.vibe}</div>
+                </div>
+
+                <div class="action-pack">
+                    <div class="pack-title">🎁 你的「${persona.category}」暑假行动包已解锁</div>
+                    <div class="pack-item">${persona.pack}</div>
+                    <div style="margin-top:10px; font-size:14px; color:#936E3B; text-align:center;">
+                        🎟️ 进群还可抽：<strong>喜茶/奈雪奶茶券 x 20份</strong> | 先到先得！
+                    </div>
+                </div>
+
+                <div class="add-wechat-block">
+                    <div style="font-weight:800; font-size:17px; margin-bottom:6px;">📲 截图你的SBTI人格 → 添加微信进群领取</div>
+                    <div class="wechat-id">
+                        <span>🐧</span> <strong>pppppeky</strong>
+                        <button class="copy-wechat-btn" id="copyWechatBtn">📋 复制微信号</button>
+                    </div>
+                    <div style="font-size:14px; margin-top:12px; color:#6B5A4A; line-height:1.6;">
+                        添加请备注 <strong>"${persona.category}+${persona.label}"</strong><br>
+                        小助手秒拉群，对应系别资料包 & 抽奖等着你 🚀
+                    </div>
+                </div>
+
+                <div class="share-row">
+                    <button class="share-btn" id="shareWechatBtn">📸 分享给好友一起测</button>
+                    <button class="share-btn" id="copyResultBtn">📋 复制人格战绩</button>
+                </div>
+
+                <div class="restart-link">
+                    <button id="restartBtn">🔄 再测一次（朋友说我不像这个）</button>
+                </div>
+                <div class="footer-note">高顿留学 · 紫藤雅思 | 粤港澳大学生暑期企划 | SBTI® 仅供娱乐</div>
+            </div>
+        `;
+
+            resultDiv.innerHTML = resultHTML;
+            startDiv.classList.add('hide');
+            quizDiv.classList.add('hide');
+            resultDiv.classList.remove('hide');
+
+            // 提交结果到后台
+            submitResult();
+
+            // 点击事件绑定
+            document.getElementById('copyWechatBtn')?.addEventListener('click', () => {
+                copyToClipboard('pppppeky');
+                showToast('✅ 微信号已复制，添加学姐进群领资料！');
+                recordClick('copy_wechat');
+            });
+            document.getElementById('shareWechatBtn')?.addEventListener('click', () => {
+                const shareText =
+                    `🐶 我的SBTI人格是「${persona.label}」(${mbti})\n📂 系别：${persona.category}\n📢 「${persona.slogan}」\n📦 暑假行动包：${persona.pack}\n👉 你也来测，截图进群领资料 & 抽奶茶！`;
+                copyToClipboard(shareText);
+                showToast('✅ 已复制，去朋友圈/微信群分享吧！');
+                recordClick('share');
+            });
+            document.getElementById('copyResultBtn')?.addEventListener('click', () => {
+                const shareText =
+                    `🧾【SBTI大学生人格鉴定】${persona.label} (${mbti})\n📂 系别：${persona.category}\n📌 人格金句：${persona.slogan}\n🎁 暑假行动包：${persona.pack}\n📲 加微信 pppppeky 进群抽奶茶~\n#SBTI #大学生人格测试 #暑假行动包`;
+                copyToClipboard(shareText);
+                showToast('✅ 人格战绩已复制，可发小红书/朋友圈！');
+                recordClick('copy_result');
+            });
+            document.getElementById('restartBtn')?.addEventListener('click', () => {
+                resultDiv.classList.add('hide');
+                startDiv.classList.remove('hide');
+                scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+                selectedAnswers = new Array(questions.length).fill(null);
+                currentQ = 0;
+                quizActive = false;
+                recordClick('restart');
+                initSession();
+                document.getElementById('app').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showToast(msg) {
+            const existing = document.querySelector('.toast-pop');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast-pop';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 2300);
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function renderQuestion() {
+            if (currentQ >= questions.length) {
+                showResult();
+                return;
+            }
+            updateProgress();
+            const q = questions[currentQ];
+            document.getElementById('questionText').innerText = q.text;
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('div');
+                btn.className = 'option-btn';
+                if (selectedAnswers[currentQ] === idx) btn.classList.add('selected-opt');
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    container.querySelectorAll('.option-btn').forEach(b => b.classList.remove(
+                        'selected-opt'));
+                    btn.classList.add('selected-opt');
+                    selectedAnswers[currentQ] = idx;
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function goNext() {
+            if (!quizActive) return;
+            if (selectedAnswers[currentQ] === null) {
+                showToast('👀 选一个再走嘛，不然测不准你的大学生灵魂~');
+                const container = document.getElementById('optionsContainer');
+                container.style.animation = 'none';
+                container.offsetHeight;
+                container.style.animation = 'shake 0.5s ease';
+                setTimeout(() => { container.style.animation = ''; }, 500);
+                return;
+            }
+            applyWeights(selectedAnswers[currentQ], questions[currentQ]);
+            currentQ++;
+            if (currentQ < questions.length) {
+                renderQuestion();
+                document.getElementById('questionText').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                showResult();
+            }
+        }
+
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%,100% { transform: translateX(0); }
+                20% { transform: translateX(-6px); }
+                40% { transform: translateX(6px); }
+                60% { transform: translateX(-4px); }
+                80% { transform: translateX(4px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        startBtn.onclick = async () => {
+            await initSession();
+            startDiv.classList.add('hide');
+            quizDiv.classList.remove('hide');
+            resetTest();
+            document.getElementById('questionText').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+        nextBtn.onclick = goNext;
+
+        quizDiv.classList.add('hide');
+        resultDiv.classList.add('hide');
+        
+        // 页面加载时初始化会话
+        initSession();
+    </script>
+
+    <script>
+        var _hmt = _hmt || [];
+        (function() {
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?1cf58e811a0cfeef8e9d67f973d1f27f";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+</body>
+</html>

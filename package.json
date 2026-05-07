@@ -1,0 +1,18 @@
+{
+  "name": "sbti-personality-test",
+  "version": "1.0.0",
+  "description": "SBTI大学牲人格测试 - Node.js版（纯JSON存储）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-session": "^1.18.0",
+    "uuid": "^9.0.1"
+  }
+}

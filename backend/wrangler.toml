@@ -1,0 +1,11 @@
+name = "sbti-backend"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+[vars]
+ADMIN_PASSWORD = "123456"
+
+# 使用 Workers KV 存储数据
+[[kv_namespaces]]
+binding = "SBTI_DATA"
+id = "your-kv-namespace-id"
